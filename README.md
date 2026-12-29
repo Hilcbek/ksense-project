@@ -104,7 +104,8 @@ None of these cases appeared in the data when the project was built, so they did
 - Real responses were inspected before the API client was written.
 - `bun start` ran five times. All five runs returned 47 patients, which matches the API's total, and saved identical files. Two of the runs were rate limited and recovered.
 - A run with a wrong key stopped at the first `401` and did not change the saved results.
-- The submit script was run as a dry run. Its payload matched `output/alerts.json`.
+- The submit script was run as a dry run first. Its payload matched `output/alerts.json`.
+- The submitted lists scored 100% in the assessment API: 20 of 20 high risk, 9 of 9 fever and 8 of 8 data quality issues.
 
 ### Checked in other ways
 
@@ -120,7 +121,7 @@ None of these cases appeared in the data when the project was built, so they did
 
 ### Checked by hand
 
-TODO (me): Which patients did you score by hand from their raw values, and did your scores match the program's?
+No patients were scored by hand. The separate Python calculation described above was used to check the scores instead.
 
 ### What to test next with more time
 
@@ -134,5 +135,3 @@ TODO (me): Which patients did you score by hand from their raw values, and did y
 - **Claude Code** helped write the code, the tests and this README, and ran the automated checks described above.
 
 **Something the AI got wrong.** Some of its first parser tests did not test what they claimed to. Bun's `test.each` splits an array into separate arguments, so a test for the invalid value `[45]` passed the valid number `45` to the parser instead. Two tests failed, which revealed the problem. A similar blood pressure test had been passing for the wrong reason. The parser was correct, and the tests were fixed.
-
-TODO (me): Is this the example you want to use, or did you notice something else yourself while reviewing the code? What did you change or question?
